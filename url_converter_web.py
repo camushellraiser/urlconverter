@@ -154,22 +154,10 @@ def main():
     buffers_all = {}
 
     # Marketing section
-if not df_marketing.empty:
-
-    # Sort alphabetically by Language
-    df_marketing = (
-        df_marketing
-        .sort_values(
-            by=["Language", "Original URL"],
-            ascending=[True, True]
-        )
-        .reset_index(drop=True)
-    )
-
-    st.header("Marketing URLs")
-    st.dataframe(df_marketing)
-
-    marketing_buf = make_excel_buffer(df_marketing)
+    if not df_marketing.empty:
+        st.header("Marketing URLs")
+        st.dataframe(df_marketing)
+        marketing_buf = make_excel_buffer(df_marketing)
         fname_mark = f"{project_code} - Converted URLs.xlsx"
         st.download_button(
             label="📥 Download Converted URLs",
